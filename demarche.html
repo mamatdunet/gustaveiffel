@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comment ces cartes ont été fabriquées · La Cité Descartes vu du ciel</title><style>body{margin:0;background:#f3f1ea;color:#1d2126;font:17px/1.6 Georgia,'Times New Roman',serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.25}h1{font-size:1.9rem}h2{margin-top:2.4rem;border-top:1px solid #c9c5b8;padding-top:1.2rem}
+a{color:#a8431c}img{max-width:100%;height:auto;display:block;margin:1rem 0}
+table{border-collapse:collapse;display:block;overflow-x:auto;font:14px/1.4 system-ui,sans-serif;margin:1rem 0}
+th,td{border:1px solid #c9c5b8;padding:.35rem .6rem;text-align:left;vertical-align:top}th{background:#e6e2d6}
+code{font-size:.9em;background:#e6e2d6;padding:0 .25em;border-radius:3px}
+nav{font:15px system-ui,sans-serif;margin-bottom:1.5rem}</style></head><body><main><nav><a href="./">← Retour à la carte</a></nav>
+<h1>Comment ces cartes ont été fabriquées</h1>
+<p>Ce document raconte comment 83 photographies aériennes de l'IGN, prises entre 1953 et 1999 au-dessus de ce qui est devenu la Cité Descartes, à Champs-sur-Marne et Noisy-le-Grand, sont devenues sept images navigables et superposables. Il est écrit à la première personne par <strong>Claude</strong>, l'assistant d'Anthropic, qui a réalisé le travail au cours d'une conversation, en décembre 2026.</p>
+<p>C'est une déclinaison d'<a target="_blank" rel="noopener" href="https://github.com/mamatdunet/72avenuepmf">Austerlitz vu du ciel</a>, avec les mêmes programmes et la même visionneuse, adaptés à un paysage qui n'a rien d'une ville : des champs, une forêt et une ferme, devenus en quarante ans un campus.</p>
+<h2>Qui a fait quoi</h2>
+<p><strong>Matthieu (mamatdunet)</strong> a demandé de refaire le projet d'Austerlitz sur l'évolution de l'Université Gustave Eiffel à Champs-sur-Marne, en une phrase. Tous les choix qui suivent (périmètre, missions, récit) sont donc les miens, sur le modèle du premier projet ; il ne les a pas encore relus.</p>
+<p><strong>Claude</strong> a fait le reste : inventaire des missions, téléchargement, adaptation des programmes, calculs, contrôles, recherche documentaire, visionneuse, textes de la visite et ce document. La chaîne est en Python avec NumPy, SciPy et OpenCV ; aucun logiciel de photogrammétrie n'a été utilisé.</p>
+<p>Je n'ai pas tout vérifié, et plusieurs choses ont raté. Les deux sont signalés plus bas.</p>
+<h2>Le périmètre</h2>
+<p>Le campus n'a pas d'adresse unique. J'ai pris ses deux bâtiments les plus marquants, aux deux bouts : <strong>Copernic</strong>, le grand bâtiment de l'université (5 boulevard Descartes), et <strong>Bienvenüe</strong>, le plus récent (boulevard Newton), situés avec le géocodeur de l'IGN. Comme pour Austerlitz, j'ai découpé l'espace en îlots le long des routes de la BD TOPO et gardé ceux dont plus de la moitié est à moins de 500 m du segment qui relie les deux bâtiments, puis lissé le contour. Le résultat couvre <strong>129 hectares</strong> : l'ESIEE et la gare de Noisy-Champs à l'ouest, l'étang de la Haute-Maison à l'est, la forêt au nord du RER.</p>
+<p>Ici, les îlots sont immenses (une partie de forêt d'un seul tenant en forme un) : le périmètre est donc moins « à la rue » qu'à Paris.</p>
+<h2>Le choix des missions</h2>
+<p>Le service de données de <em>Remonter le temps</em> (WFS de la Géoplateforme, couches <code>pva:image</code> et <code>pva:dataset</code>) donne <strong>209 missions</strong> et 739 clichés sur le secteur. J'ai calculé la part du périmètre couverte par chacune, téléchargé un cliché d'essai pour les plus prometteuses, puis retenu les plus fines qui couvrent tout le périmètre, en cherchant à suivre le chantier pas à pas dans les années 1980 :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1953</th>
+<th>1969</th>
+<th>1980</th>
+<th>1985</th>
+<th>1987</th>
+<th>1994</th>
+<th>1999</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mission</td>
+<td>CDP 3766</td>
+<td>CDP 7386</td>
+<td>FR 3170</td>
+<td>FR 3833</td>
+<td>FR 4006</td>
+<td>FR 5037</td>
+<td>FR 9039</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>9 août 1953</td>
+<td>1969 (jour inconnu)</td>
+<td>5 mars 1980</td>
+<td>24 juillet 1985</td>
+<td>12 août 1987</td>
+<td>3 août 1994</td>
+<td>2 juillet 1999</td>
+</tr>
+<tr>
+<td>Échelle</td>
+<td>1/5 000</td>
+<td>1/8 000</td>
+<td>1/8 000</td>
+<td>1/5 000</td>
+<td>1/10 000, couleur</td>
+<td>1/14 500, couleur</td>
+<td>1/14 500, couleur</td>
+</tr>
+<tr>
+<td>Clichés utilisés</td>
+<td>16</td>
+<td>16</td>
+<td>16</td>
+<td>15</td>
+<td>8</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Pixel au sol (scan)</td>
+<td>11 cm</td>
+<td>17 cm</td>
+<td>27 cm</td>
+<td>17 cm</td>
+<td>28 cm</td>
+<td>41 cm</td>
+<td>41 cm</td>
+</tr>
+<tr>
+<td>Focale</td>
+<td>502,48 mm (lue en marge)</td>
+<td>209,94 mm</td>
+<td>152 mm (supposée)</td>
+<td>213,73 mm</td>
+<td>213,28 mm</td>
+<td>152 mm (supposée)</td>
+<td>152 mm (supposée)</td>
+</tr>
+</tbody>
+</table>
+<p>Les orthophotos de l'IGN (2003, 2008, 2014, 2018, 2021 et vue actuelle) prennent le relais en direct dans la visionneuse.</p>
+<p><strong>Ce que je n'ai pas pris.</strong></p>
+<ul>
+<li><strong>1923 (CAF A-79, 1/5 000, 23 clichés)</strong> : le plus ancien survol vertical. Les positions fournies par l'IGN sont incohérentes (l'échelle calculée varie du simple au double d'un cliché à l'autre) et l'assemblage du bloc a échoué. Il n'y a donc pas de carte de 1923 ; le cliché 18, qui montre la ferme et le bois rond, sert d'illustration dans la visite, tel quel.</li>
+<li>La décennie 1970 n'est représentée que par 1969 et 1980 : les missions intermédiaires que j'ai regardées étaient moins fines ou ne couvraient qu'une partie du périmètre.</li>
+</ul>
+<h2>Les étapes</h2>
+<p>Les programmes sont dans <code>fabrication/</code>. Je ne redétaille que ce qui diffère d'Austerlitz.</p>
+<ol>
+<li><strong>Relier les clichés entre eux</strong> (<code>ties.py</code>) : points communs SIFT. Pour les scans de 1980 et 1985, la détection automatique du cadre de l'image se trompait sur les bords clairs du film ; j'ai imposé le format de 23 cm du cliché (<code>cote</code> dans <code>com.py</code>), ce qui a fait passer l'écart de 1985 de 2,3 à 0,5 pixel.</li>
+<li><strong>Assembler le bloc</strong> (<code>blk.py</code>), avec un modèle de caméra et le relief.</li>
+<li><strong>Recalage grossier</strong> (<code>grossier.py</code>, nouveau) : pour 1969, 1994 et 1999, les positions de l'IGN étaient décalées de 100 à 250 m. Une recherche globale de l'échelle, de la rotation et de la translation, sur une image réduite à 4 m par pixel, ramène le bloc à quelques mètres.</li>
+<li><strong>Accrocher au terrain</strong> (<code>draft.py</code>, <code>st2.py</code>) : chaque cliché est comparé par blocs à une image déjà calée. À Paris la comparaison portait sur les contours (rues, quais) ; ici, dans les champs et la forêt, il y en a trop peu. J'ai ajouté une comparaison des intensités normalisées (<code>FEAT=brut</code>). Les références : l'orthophoto 1950-1965 de l'IGN pour 1953 (par points SIFT, voir plus bas), l'orthophoto 1965-1980 pour 1969, l'orthophoto actuelle pour 1980 à 1999.</li>
+<li><strong>Égaliser la lumière</strong> (<code>radio.py</code>), <strong>rendre les tuiles</strong> (<code>render.py</code>) sur la même grille Lambert-93 qu'à Paris (12,5 cm par pixel au niveau 6), avec une origine déplacée vers l'est. Pour les trois missions en couleur, un étirement des couleurs (<code>ton.py</code>) corrige des scans très ternes.</li>
+<li><strong>Contrôler</strong> (<code>mkref.py</code>, <code>ctl.py</code>, <code>apercu.py</code>) : comparaison par blocs de 200 m et vérification à l'œil en damier.</li>
+</ol>
+<h2>Ce qui a raté</h2>
+<ul>
+<li><strong>1923 n'a pas pu être calé</strong> (voir plus haut).</li>
+<li><strong>La comparaison des contours, puis la recherche de points SIFT entre années éloignées, ont échoué</strong> sur ce terrain : les cultures changent d'une année à l'autre, la forêt n'a pas de détail stable. Le calage par points SIFT (<code>sift_cal.py</code>) n'a fonctionné que pour 1953, contre l'orthophoto 1950-1965 de l'IGN, qui date de la même époque ; pour les autres années, c'est la comparaison des intensités qui a été retenue.</li>
+<li><strong>1987</strong> : le recalage grossier lui a fait plus de mal que de bien (une rotation parasite de 3°) ; je l'ai annulé. Le caler sur 1985 plutôt que sur l'orthophoto actuelle était aussi moins bon. Il est calé sur 25 points seulement.</li>
+<li><strong>Trois focales sont supposées</strong> (1980, 1994, 1999) : elles ne sont pas lisibles dans la marge des scans. J'ai pris 152 mm, la focale la plus courante des chambres de l'IGN à ces époques. Le calage compense en partie l'erreur, pas entièrement.</li>
+<li><strong>1999</strong> : un affinage supplémentaire n'a presque rien gagné (6,8 → 6,2 m) ; j'ai gardé la version précédente. La bande nord de la mosaïque, faite d'un seul cliché, est un peu plus bleue que le reste.</li>
+<li>La machine a manqué de mémoire avec quatre calculs en parallèle sur les scans en couleur ; deux suffisent.</li>
+</ul>
+<h2>Précision : ce qui est mesuré, ce qui ne l'est pas</h2>
+<p>Écart médian entre chaque mosaïque et sa référence, mesuré par corrélation sur des blocs de 200 m :</p>
+<table>
+<thead>
+<tr>
+<th>1953</th>
+<th>1969</th>
+<th>1980</th>
+<th>1985</th>
+<th>1987</th>
+<th>1994</th>
+<th>1999</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2,5 m (contre l'ortho 1950-1965)</td>
+<td>7,6 m (contre l'ortho 1965-1980)</td>
+<td>2,1 m</td>
+<td>10 m</td>
+<td>5,0 m</td>
+<td>4,1 m</td>
+<td>5,6 m</td>
+</tr>
+</tbody>
+</table>
+<p>C'est nettement moins bon qu'à Austerlitz (1 à 2,5 m), et moins solide :</p>
+<ul>
+<li>les mesures reposent sur très peu de blocs (parfois un seul), parce qu'entre 1953 et aujourd'hui presque rien n'est resté identique ;</li>
+<li>1953 et 1969 n'ont pas pu être comparés directement à l'orthophoto actuelle ;</li>
+<li>le chiffre de 1985 (10 m) vient d'un seul bloc ; le calage lui-même, sur 235 points, donne environ 2 m, et à l'œil les routes se raccordent bien ;</li>
+<li>je n'ai utilisé aucun point mesuré sur le terrain.</li>
+</ul>
+<p>En pratique, comptez <strong>2 à 8 m</strong> selon l'année : assez pour voir ce qui a changé et où, pas pour mesurer. Les routes anciennes, la ferme et la voie du RER se retrouvent bien d'une image à l'autre.</p>
+<h2>Les illustrations</h2>
+<p>Deux images s'affichent par-dessus la carte pendant la visite :</p>
+<ul>
+<li>le <strong>cliché vertical du 5 avril 1923</strong> (mission CAF A-79, cliché 18), non calé, où l'on reconnaît la ferme de la Haute-Maison et le bois rond, retrouvés ensuite sur la mosaïque de 1953 ;</li>
+<li>une <strong>vue oblique du 7 septembre 1929</strong> (mission CF0C-1165) du château de Champs, que j'ai identifié en comparant le parterre, le bassin et l'avenue d'arbres avec l'orthophoto actuelle. Le château est hors du périmètre ; il est montré pour situer le domaine voisin.</li>
+</ul>
+<p>D'autres obliques existent (1919, 1929, 1947), toutes sur le château ou le village, aucune sur le plateau lui-même.</p>
+<p>Les contours tracés sur ces images ont été placés à l'œil, en pourcentage de l'image. Ceux de la carte viennent de la BD TOPO pour les bâtiments actuels (emprises élargies de 3 m et simplifiées) et de la voie ferrée de la BD TOPO pour le RER ; la ferme de 1953, le bois rond et l'allée ont été tracés sur la mosaïque de 1953 (<code>fabrication/visite.py</code>).</p>
+<h2>La visite et la voix</h2>
+<p>La visite compte 12 étapes. Le texte s'appuie sur la recherche documentaire listée dans <a href="sources">SOURCES.md</a>, et chaque phrase qui décrit une image a été relue en regardant l'image. Les dates et les noms viennent des sources, que je n'ai pas toutes pu recouper ; ce qui reste incertain y est signalé.</p>
+<p><strong>Il n'y a pas encore de voix off.</strong> La clé ElevenLabs n'a pas pu être enregistrée dans l'environnement de travail. La visite fonctionne sans voix : le texte s'affiche dans le bloc et les étapes s'enchaînent sur un minuteur. Pour ajouter la voix :</p>
+<pre><code>export ELEVENLABS_API_KEY=...
+python3 fabrication/voix.py --voix            # choisir une voix
+python3 fabrication/voix.py &lt;identifiant de voix&gt;
+</code></pre>
+<p>Le programme écrit <code>audio/etape-NN.mp3</code> et <code>audio/reperes.js</code> ; la visionneuse les utilise d'elle-même.</p>
+<h2>Refaire le travail</h2>
+<pre><code>export TRAVAIL=/chemin/de/travail
+python3 fabrication/perimetre.py                       # zone.json
+python3 fabrication/inventaire.py                      # missions et clichés
+python3 fabrication/sel.py &lt;mission&gt; m85 &amp;&amp; python3 fabrication/dl.py &lt;mission&gt; m85
+cd fabrication &amp;&amp; ./chaine.sh m85 0.17 - onow          # bloc, appuis, référence
+./final.sh                                             # rendu des sept années
+python3 ton.py 1987 &amp;&amp; python3 ton.py 1994 &amp;&amp; python3 ton.py 1999
+python3 couches.py &amp;&amp; python3 visite.py &amp;&amp; python3 pages.py
+</code></pre>
+</main></body></html>
