@@ -5,7 +5,7 @@ Une carte pour suivre, de 1953 à aujourd'hui, la naissance de la Cité Descarte
 - **Sept mosaïques** de photographies aériennes de l'IGN (1953, 1969, 1980, 1985, 1987 en couleur, 1994, 1999), assemblées et calées pour ce projet ;
 - les **orthophotos récentes** de l'IGN (2003, 2008, 2014, 2018, 2021, vue actuelle) affichées en direct ;
 - trois modes de comparaison : rideau, transparence, image seule ;
-- une **visite guidée en 12 étapes**, illustrée d'un cliché vertical de 1923 et d'une vue oblique de 1929 (la voix off reste à fabriquer, voir `DEMARCHE.md`).
+- une **visite guidée en 12 étapes**, illustrée d'un cliché vertical de 1923 et d'une vue oblique de 1929 et commentée par une voix off (ElevenLabs, voix « Claire Estelle », modèle Eleven v4).
 
 Le périmètre est limité aux îlots situés à moins de 500 m de l'axe qui relie les bâtiments Copernic et Bienvenüe.
 

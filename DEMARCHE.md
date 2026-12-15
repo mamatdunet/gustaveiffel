@@ -90,12 +90,13 @@ Les contours tracés sur ces images ont été placés à l'œil, en pourcentage 
 
 La visite compte 12 étapes. Le texte s'appuie sur la recherche documentaire listée dans [SOURCES.md](SOURCES.md), et chaque phrase qui décrit une image a été relue en regardant l'image. Les dates et les noms viennent des sources, que je n'ai pas toutes pu recouper ; ce qui reste incertain y est signalé.
 
-**Il n'y a pas encore de voix off.** La clé ElevenLabs n'a pas pu être enregistrée dans l'environnement de travail. La visite fonctionne sans voix : le texte s'affiche dans le bloc et les étapes s'enchaînent sur un minuteur. Pour ajouter la voix :
+La voix off a été fabriquée avec ElevenLabs : voix « Claire Estelle » (`6vTyAgAT8PncODBcLjRf`), voix française professionnelle, et modèle Eleven v4 (`eleven_v4`), le plus récent. Les chiffres et les sigles sont écrits en toutes lettres avant d'être envoyés (`fabrication/voix.py`). Sans le son, la visite fonctionne toujours : le texte s'affiche et les étapes s'enchaînent. Pour refaire la voix :
 
 ```
 export ELEVENLABS_API_KEY=...
 python3 fabrication/voix.py --voix            # choisir une voix
-python3 fabrication/voix.py <identifiant de voix>
+python3 fabrication/voix.py 6vTyAgAT8PncODBcLjRf      # toutes les étapes
+python3 fabrication/voix.py 6vTyAgAT8PncODBcLjRf 3 7  # seulement les étapes 3 et 7
 ```
 
 Le programme écrit `audio/etape-NN.mp3` et `audio/reperes.js` ; la visionneuse les utilise d'elle-même.
