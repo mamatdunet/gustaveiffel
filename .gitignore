@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 travail/
 .vercel
+# Local secrets written by `elevenlabs onboard`
+/.env
